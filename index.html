@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Moon Lyrics Karaoke</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+body {
+    background-color: #0a0a0a;
+    color: #00ff99;
+    font-family: 'Share Tech Mono', monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    height: 100vh;
+    margin: 0;
+}
+.container { text-align: center; width: 80%; max-width: 700px;}
+#lyrics { margin-top: 50px; font-size: 32px; line-height: 1.8; min-height: 80px;}
+.highlight { color: #ffffff; font-weight: bold;}
+audio { margin-top: 20px; width: 100%;}
+</style>
+</head>
+<body>
+<div class="container">
+    <h1>Moon - Lyrics</h1>
+    <audio id="audio" src="moon.mp3" controls></audio>
+    <div id="lyrics"></div>
+</div>
+<script>
+const lyrics = [
+    { time: 0, text: "Moon, tell me if I could" },
+    { time: 3, text: "Send up my heart to you?" },
+    { time: 6, text: "So when I die, which I must do" },
+    { time: 10, text: "Could it shine down here with you?" },
+    { time: 14, text: "'Cause my love is mine, all mine" },
+    { time: 18, text: "My love mine, mine, mine" },
+    { time: 22, text: "Nothing in the world belongs to me" },
+    { time: 26, text: "But my love, mine, all mine, all mine" }
+];
+const audio = document.getElementById("audio");
+const lyricsDiv = document.getElementById("lyrics");
+audio.addEventListener("timeupdate", () => {
+    let currentTime = audio.currentTime;
+    let currentVerse = "";
+    for (let i = 0; i < lyrics.length; i++) {
+        if (currentTime >= lyrics[i].time && (i === lyrics.length - 1 || currentTime < lyrics[i + 1].time)) {
+            currentVerse = lyrics[i].text;
+            break;
+        }
+    }
+    lyricsDiv.innerHTML = `<span class="highlight">${currentVerse}</span>`;
+});
+</script>
+</body>
+</html>
